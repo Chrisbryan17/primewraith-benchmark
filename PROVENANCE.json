@@ -1,0 +1,14 @@
+{
+  "portfolio_ids": [
+    "P-049"
+  ],
+  "original_filename": "primewraith_v27b_ordered_parallel_emitter.cpp",
+  "original_sha256": "a67f586a19e5715bbbac2ed6688d18c493e93166ec85329b18701a2a4c399f53",
+  "release_source_sha256": "5cc74e2bf6fe0b50f225e7eaeca36347b6b85f382c66e9f387515bf2495d4be1",
+  "changes": "strict decimal parsing; N<=100000000, 6<=segment<=1048576; groups0/16 only; two original configuration defects documented; sieve body unchanged",
+  "excluded": [
+    "private history",
+    "large benchmark outputs",
+    "unverified historical speed claims"
+  ]
+}

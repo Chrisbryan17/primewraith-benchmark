@@ -1,0 +1,31 @@
+--- original.cpp
++++ primewraith.cpp
+@@ -198,7 +198,27 @@
+ 
+ int main(int argc,char**argv){
+     if(argc<3){ cerr<<"usage: primewraith_v27 count|iterate|emit|binary N [seg_q=262144] [groups=16]\n"; return 2; }
+-    string m=argv[1]; u64 N=strtoull(argv[2],nullptr,10); int seg=argc>3?atoi(argv[3]):262144; int groups=argc>4?atoi(argv[4]):16;
++    string m=argv[1];
++    auto decimal = [](const char* value, u64& result) {
++        if (!value || !*value) return false;
++        result = 0;
++        for (const char* p=value; *p; ++p) {
++            if (*p<'0' || *p>'9') return false;
++            if (result > (UINT64_MAX - (u64)(*p-'0')) / 10) return false;
++            result = result*10 + (u64)(*p-'0');
++        }
++        return true;
++    };
++    u64 N=0, seg_value=262144, group_value=16;
++    if (argc>5 || !decimal(argv[2],N) ||
++        (argc>3 && !decimal(argv[3],seg_value)) ||
++        (argc>4 && !decimal(argv[4],group_value)) ||
++        N>100000000ULL || seg_value<6 || seg_value>1048576 ||
++        (group_value!=0 && group_value!=16)) {
++        cerr<<"evaluation bounds: N in [0,100000000], seg_q in [6,1048576], groups 0 or 16 only\\n";
++        return 2;
++    }
++    int seg=(int)seg_value, groups=(int)group_value;
+     Mode mode;
+     if(m=="count") mode=Mode::COUNT; else if(m=="iterate") mode=Mode::ITERATE; else if(m=="emit") mode=Mode::EMIT; else if(m=="binary") mode=Mode::BINARY; else { cerr<<"bad mode\n"; return 2; }
+     auto [c,sum,sec]=run_v27(N,seg,groups,mode);
